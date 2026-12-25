@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#141a30">
+<title>Beach Pixel Sort</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Beach Pixel">
+<meta name="robots" content="noindex">
+<meta name="description" content="Bardakları ayır, kokteylleri hazırla, ıssız adanı kur.">
+<link rel="manifest" href="uyg.webmanifest">
+<link rel="apple-touch-icon" href="simge-180.png">
+<link rel="icon" href="simge-180.png">
+<script>if ((/iPhone|iPad|iPod/.test(navigator.userAgent) || navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1) && !navigator.standalone && !matchMedia('(display-mode:standalone)').matches && !location.search.includes('tarayici')) { location.replace('kur.html'); throw 0; }</script>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100dvh;display:grid;place-items:center;padding:calc(20px + env(safe-area-inset-top)) 18px calc(20px + env(safe-area-inset-bottom));background:#f8dcaa;font:17px/1.4 ui-rounded,system-ui,sans-serif;color:#4a2411}
+form{width:min(100%,380px);background:#fff6df;border:3px solid #e2a13a;border-radius:26px;padding:24px 20px;box-shadow:0 8px 0 #0000001f;text-align:center}
+img{width:92px;height:92px;border-radius:22px}
+h1{margin:10px 0 2px;font-size:24px;line-height:1.15}
+p{margin:0}
+label{display:block;margin:18px 0 6px;font-weight:700}
+input{width:100%;height:54px;border:2px solid #b8772a;border-radius:14px;background:#fff;color:#4a2411;font:700 22px/1 ui-monospace,Consolas,monospace;letter-spacing:.08em;text-align:center;text-transform:uppercase}
+button{width:100%;min-height:52px;margin-top:12px;border:0;border-radius:14px;background:#1477b8;color:#fff;font:800 19px/1 ui-rounded,system-ui,sans-serif}
+button:disabled{opacity:.6}
+input:focus-visible,button:focus-visible{outline:3px solid #4a2411;outline-offset:2px}
+#hata{min-height:24px;margin-top:10px;color:#a3261a;font-weight:600}
+#in{font-weight:600}
+</style>
+</head>
+<body>
+<form id="f" hidden>
+<img src="simge-180.png" alt="">
+<h1>Beach Pixel Sort</h1>
+<p>Kodu bir kez yazman yeterli.</p>
+<label for="k">Arkadaş kodu</label>
+<input id="k" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="24" required>
+<button id="b">Oyna</button>
+<p id="hata" role="alert"></p>
+</form>
+<p id="in" role="status"></p>
+<script>
+(() => { // oyun.bin = 12 bayt IV + AES-GCM(oyun sayfası); anahtar = PBKDF2(kod, tuz). Üretimi web.py
+const TUZ = 'FBJwBZ49HHsYbh2FBgSEtg==', TUR = 6e5, AN = 'plaj-anahtar', $ = i => document.getElementById(i), b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+let veri = null, bekliyor = false;
+const indir = async () => { // geçmişte kalmış yarım indirme yok: her deneme baştan
+  const r = await fetch('oyun.bin'); if (!r.ok) throw Error('indirilemedi'); const top = +r.headers.get('content-length'); if (!r.body || !top) return new Uint8Array(await r.arrayBuffer());
+  const o = r.body.getReader(), P = []; let n = 0; for (; ;) { const { done, value } = await o.read(); if (done) break; P.push(value); n += value.length; if (bekliyor && Date.now() - t0 > 500) $('in').textContent = 'Oyun iniyor, %' + Math.min(99, n / top * 100 | 0); }
+  const u = new Uint8Array(n); let k = 0; for (const p of P) { u.set(p, k); k += p.length; } return u;
+}, al = () => veri ||= indir().catch(e => { veri = null; throw e; }), t0 = Date.now();
+async function ac(ham) {
+  bekliyor = true; const v = await al(), a = await crypto.subtle.importKey('raw', ham, 'AES-GCM', false, ['decrypt']);
+  let d; try { d = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: v.subarray(0, 12) }, a, v.subarray(12)); } catch { throw Error('kod'); }
+  localStorage.setItem(AN, btoa(String.fromCharCode(...ham))); if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => { });
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => { });
+  const h = new TextDecoder().decode(d); document.open(); document.write(h); document.close();
+}
+const sor = m => { bekliyor = false; $('in').textContent = ''; $('f').hidden = false; $('hata').textContent = m || ''; $('b').disabled = false; }, neden = e => e.message === 'kod' ? 'Bu kod olmadı. Harfleri kontrol edip yeniden dene.' : 'Oyun indirilemedi. İnternetini kontrol edip yeniden dene.';
+$('f').onsubmit = async e => {
+  e.preventDefault(); $('b').disabled = true; $('hata').textContent = '';
+  try { const k = $('k').value.toUpperCase().replace(/İ/g, 'I').replace(/[^A-Z0-9]/g, ''), g = await crypto.subtle.importKey('raw', new TextEncoder().encode(k), 'PBKDF2', false, ['deriveBits']); await ac(new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: b64(TUZ), iterations: TUR }, g, 256))); }
+  catch (h) { sor(neden(h)); }
+};
+let ham = null; try { ham = localStorage.getItem(AN); } catch { }
+if (!ham) { sor(); al().catch(() => { }); } else ac(b64(ham)).catch(e => { if (e.message === 'kod') localStorage.removeItem(AN); sor(e.message === 'kod' ? 'Kod değişti, yenisini yaz.' : neden(e)); });
+})();
+</script>
+</body>
+</html>

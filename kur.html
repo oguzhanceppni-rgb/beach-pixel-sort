@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Beach Pixel Sort</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Beach Pixel">
+<meta name="robots" content="noindex">
+<meta name="description" content="Bardakları ayır, kokteylleri hazırla, ıssız adanı kur.">
+<link rel="manifest" href="uyg.webmanifest">
+<link rel="apple-touch-icon" href="simge-180.png">
+<link rel="icon" href="simge-180.png">
+<script>if (navigator.standalone || matchMedia('(display-mode:standalone)').matches) location.replace('./');</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;place-items:center;padding:calc(20px + env(safe-area-inset-top)) 18px calc(20px + env(safe-area-inset-bottom));background:linear-gradient(#7fdcd6,#bdeee0 34%,#f8dfa8 60%);font:17px/1.4 ui-rounded,system-ui,sans-serif;color:#4a2411}
+main{width:min(100%,400px);background:#fff6df;border:3px solid #e2a13a;border-radius:26px;padding:22px 20px;box-shadow:0 8px 0 #0000001f}
+header{display:flex;align-items:center;gap:14px}
+img{width:76px;height:76px;border-radius:18px}
+h1{margin:0;font-size:24px;line-height:1.15}
+header p{margin:4px 0 0}
+ol{list-style:none;counter-reset:a;margin:20px 0;padding:0;display:grid;gap:14px}
+li{counter-increment:a;display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start}
+li::before{content:counter(a);width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#1477b8;color:#fff;font-weight:800}
+li p{margin:4px 0 0}
+small{display:block;font-size:15px;color:#6d4a30}
+svg{width:19px;height:21px;vertical-align:-4px;margin:0 2px}
+a{display:block;text-align:center;padding:13px;color:#0f5f94;font-weight:700}
+#ic{background:#ffe1d6;border-radius:14px;padding:12px 14px;margin:18px 0 0}
+</style>
+</head>
+<body>
+<main>
+<header><img src="simge-180.png" alt=""><div><h1>Beach Pixel Sort</h1><p>Ana ekrana ekle, ilerlemen kaydolsun.</p></div></header>
+<p id="ic" hidden>Bu sayfa başka bir uygulamanın içinde açıldı. Önce sayfayı <b>Safari'de aç</b>, sonra aşağıdakileri yap.</p>
+<ol>
+<li><p><b>Paylaş</b> <svg viewBox="0 0 19 21" fill="none" stroke="#1477b8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8H3v12h13V8h-3M9.5 14V1.5M6 5l3.5-3.5L13 5"/></svg> düğmesine bas.<small>Görmüyorsan önce <b>•••</b> düğmesine bas.</small></p></li>
+<li><p><b>Ana Ekrana Ekle</b>'yi seç, sonra <b>Ekle</b>'ye bas.<small>Listede yoksa aşağı kaydır. "Web uygulaması olarak aç" seçeneği çıkarsa açık kalsın.</small></p></li>
+<li><p>Oyunu hep ana ekrandaki simgeden aç.<small>İlk açılışta arkadaş kodunu yaz, bir kez yeterli. O sırada internet gerekir, sonra internetsiz de oynanır.</small></p></li>
+</ol>
+<a href="./?tarayici">Şimdilik tarayıcıda oyna</a>
+<small style="text-align:center">Tarayıcıdaki ilerleme ana ekrandaki oyuna geçmez.</small>
+</main>
+<script>if (!/Safari\//.test(navigator.userAgent)) document.getElementById('ic').hidden = false; // Instagram gibi uygulamaların içi: orada ana ekrana ekleme yok</script>
+</body>
+</html>
