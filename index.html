@@ -53,7 +53,7 @@ const indir = async () => { // geçmişte kalmış yarım indirme yok: her denem
   const u = new Uint8Array(n); let k = 0; for (const p of P) { u.set(p, k); k += p.length; } return u;
 }, al = () => veri ||= indir().catch(e => { veri = null; throw e; }), t0 = Date.now();
 async function ac(ham) {
-  bekliyor = true; const v = await al(), a = await crypto.subtle.importKey('raw', ham, 'AES-GCM', false, ['decrypt']);
+  bekliyor = true; if (document.activeElement) document.activeElement.blur(); /* iPhone: klavye açıkken sayfa değişirse kayık kalıyor */ const v = await al(), a = await crypto.subtle.importKey('raw', ham, 'AES-GCM', false, ['decrypt']);
   let d; try { d = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: v.subarray(0, 12) }, a, v.subarray(12)); } catch { throw Error('kod'); }
   localStorage.setItem(AN, btoa(String.fromCharCode(...ham))); if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => { });
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => { });
